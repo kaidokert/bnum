@@ -26,7 +26,7 @@ borsh = ["dep:borsh", "alloc"]
 [dependencies]
 num-integer = { version = "0.1", optional = true, default-features = false }
 num-traits = { version = "0.2", optional = true, default-features = false }
-const-num-traits = { version = "0.2.1", default-features = false, features = ["ct"] }
+const-num-traits = { version = "0.4.0", default-features = false, features = ["ct"] }
 modmath-cios = { version = "0.1" }
 subtle = { version = "2.6", default-features = false }
 serde = { version = "1.0", features = ["derive"], optional = true, default-features = false }
@@ -53,3 +53,5 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 # [lints.rust]
 # unexpected_cfgs = { level = "warn", check-cfg = ['cfg(test_int_bits, values("16", "32", "64", "128"))'] }
+[patch.crates-io]
+const-num-traits = { git = "https://github.com/kaidokert/num-traits", tag = "v0.4.0-alpha.4" }
