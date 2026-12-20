@@ -494,3 +494,13 @@ impl<const N: usize, const B: usize, const OM: u8> const_num_traits::CtIsZero fo
         self.ct_eq(&Self::ZERO)
     }
 }
+
+impl<const N: usize, const B: usize, const OM: u8> const_num_traits::CtParity for Uint<N, B, OM> {
+    fn ct_is_odd(&self) -> Choice {
+        Choice::from(u8::from(const_num_traits::Parity::is_odd(*self)))
+    }
+
+    fn ct_is_even(&self) -> Choice {
+        !self.ct_is_odd()
+    }
+}
